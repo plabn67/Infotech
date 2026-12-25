@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Infotech</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-512.png"><link rel="icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Infotech">
+<link rel="stylesheet" href="app.css">
+<canvas id="snow"></canvas>
+<main>
+<section id="p-now"><h1 id="today"></h1><div id="news"></div>
+<div id="now"><div id="label"></div><div id="title"></div><div id="time"></div><div id="bar"><i id="fill"></i></div><div id="info"></div></div><div class="box" id="next"></div></section>
+
+<section id="p-plan" hidden><h1>Расписание</h1><div class="row" id="days"></div><div id="dayDate"></div><ul id="list"></ul><div class="box"><b>Чередование по неделям</b><div id="weeks"></div></div></section>
+
+<section id="p-chat" hidden><h1>Чат класса</h1><div class="row" id="chatTabs"><button data-c="msg">Сообщения</button><button data-c="ppl">Кто в сети</button></div>
+<div id="status"></div><div class="box" id="needJoin">Чтобы писать, заполни профиль: имя и код класса.<button class="wide go" data-go="profile">Открыть профиль</button></div>
+<div id="c-msg"><div id="msgs"></div><form id="send"><input id="text" maxlength="500" placeholder="Сообщение" autocomplete="off"><button>➤</button></form></div>
+<ul id="c-ppl" hidden></ul></section>
+
+<section id="p-profile" hidden><h1>Профиль</h1>
+<div class="box"><b>Мои данные</b><input id="uname" maxlength="30" placeholder="Имя"><input id="ucode" placeholder="Код класса (минимум 8 символов)"><small>Не используй пароль от школьного сайта.</small><button class="wide go" id="join">Сохранить и войти</button><button class="wide" id="leave">Выйти из класса</button></div>
+<div class="box"><b>Оформление</b>
+<small>Тема</small><div class="row" data-k="theme"><button data-v="auto">Авто</button><button data-v="light">Светлая</button><button data-v="dark">Тёмная</button><button data-v="amoled">Чёрная</button></div>
+<small>Цвет</small><div class="row" data-k="color" id="colors"></div>
+<small>Фон</small><div class="row wrap" data-k="bg"><button data-v="none">Без фона</button><button data-v="winter">Зимняя ночь</button><button data-v="frost">Мороз</button><button data-v="garland">Праздник</button><button data-v="photo">Своё фото</button></div>
+<label class="file">Выбрать фото для фона<input type="file" id="photo" accept="image/*" hidden></label></div>
+<div class="box"><b>Новый год 🎄</b><small>Снег</small><div class="row" data-k="snow"><button data-v="0">Выключен</button><button data-v="60">Лёгкий</button><button data-v="140">Густой</button></div></div>
+<div class="box"><b>Вид</b><small>Секунды в отсчёте</small><div class="row" data-k="secs"><button data-v="1">Показывать</button><button data-v="0">Скрыть</button></div><small>Учителя</small><div class="row" data-k="who"><button data-v="1">Показывать</button><button data-v="0">Скрыть</button></div></div>
+<button class="wide" data-go="help">💬 Написать в поддержку</button>
+<button class="wide" data-go="admin">🔑 Вход в администрацию</button>
+<button class="wide" data-go="support">🎧 Вход для поддержки</button></section>
+
+<section id="p-help" hidden><button class="back" data-go="profile">← Назад</button><h1>Поддержка</h1><small>Эту переписку видишь ты и поддержка.</small><div id="helpMsgs"></div><form id="helpSend"><input id="helpText" maxlength="500" placeholder="Что случилось?"><button>➤</button></form></section>
+
+<section id="p-admin" hidden><button class="back" data-go="profile">← Назад</button><h1>Администрация</h1>
+<div class="box" id="aLogin"><input id="aUser" placeholder="Логин" autocapitalize="off"><input id="aPass" type="password" placeholder="Пароль"><button class="wide go" id="aEnter">Войти</button></div>
+<div id="aPanel" hidden>
+<div class="box"><b>Объявление всем</b><textarea id="aNews" rows="3" maxlength="500"></textarea><button class="wide go" id="aPost">Отправить всем</button><small>Удалить объявление можно крестиком на главном экране.</small></div>
+<div class="box"><b>Уроки</b><small>Одна строка: время | предмет | кабинет | учитель</small><select id="aDay"></select><textarea id="aLessons" rows="10" wrap="off"></textarea></div>
+<div class="box"><b>Чередование</b><small>Урок с названием из первой строки меняется по неделям. Формат: предмет | кабинет | учитель</small><textarea id="aRot" rows="3" wrap="off"></textarea><small>На этой неделе</small><select id="aWeek"></select></div>
+<button class="wide go" id="aSave">Сохранить расписание всем</button><button class="wide" id="aOut">Выйти из админки</button></div></section>
+
+<section id="p-support" hidden><button class="back" data-go="profile">← Назад</button><h1>Кабинет поддержки</h1>
+<div class="box" id="sLogin"><input id="sUser" placeholder="Логин" autocapitalize="off"><input id="sPass" type="password" placeholder="Пароль"><button class="wide go" id="sEnter">Войти</button></div>
+<div id="sPanel" hidden><div id="threads"></div><div id="thread" hidden><b id="tName"></b><div id="tMsgs"></div><form id="tSend"><input id="tText" maxlength="500" placeholder="Ответ"><button>➤</button></form></div><button class="wide" id="sOut">Выйти из поддержки</button></div></section>
+</main>
+<div id="toast" hidden></div>
+<nav><button data-go="now">Сейчас</button><button data-go="plan">Уроки</button><button data-go="chat">Чат</button><button data-go="profile">Профиль</button></nav>
+<script src="keys.js"></script><script src="data.js"></script><script src="mqtt.min.js"></script><script src="app.js"></script>
